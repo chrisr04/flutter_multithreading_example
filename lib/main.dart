@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_multithreading_example/examples/fibonacci/fibonacci_example_page.dart';
+import 'package:flutter_multithreading_example/examples/pdf_generator/pdf_generator_example_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -22,6 +23,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Column(
+          spacing: 16.0,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             FilledButton(
@@ -33,6 +35,16 @@ class HomePage extends StatelessWidget {
                 );
               },
               child: Text('Ejemplo fibonacci'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => PdfGeneratorExamplePage(),
+                  ),
+                );
+              },
+              child: Text('Ejemplo Pdf'),
             ),
           ],
         ),
